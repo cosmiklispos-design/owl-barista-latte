@@ -124,7 +124,9 @@ def text(x, y, s, size, c, w=9):
     for ch in s:
         if ch == " ":
             cx += size * .55; continue
-        for stroke in LETTERS[ch]:
+        # Unknown glyphs are skipped (keeping their advance) instead of
+        # raising KeyError and losing the whole picture.
+        for stroke in LETTERS.get(ch.upper(), []):
             for a, b in zip(stroke, stroke[1:]):
                 line(cx + a[0] * size * .72, y + a[1] * size,
                      cx + b[0] * size * .72, y + b[1] * size, w, c)
